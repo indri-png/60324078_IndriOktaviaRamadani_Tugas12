@@ -78,6 +78,9 @@ class Buku extends Model
         return $query->where('kategori', $kategori);
     }
 
+    // =====================
+    // ACCESSOR STOK BADGE
+    // =====================
     public function getStatusStokBadgeAttribute(): string
     {
     if ($this->stok == 0) {
@@ -91,14 +94,17 @@ class Buku extends Model
     }
     }
 
-    /**
-    * Accessor tahun label
-    */
+   // =====================
+    // ACCESSOR TAMBAHAN
+    // =====================
     public function getTahunLabelAttribute(): string
     {
     return $this->tahun_terbit >= 2024 ? 'Buku Baru' : 'Buku Lama';
     }
 
+    // =====================
+    // SCOPE QUERY
+    // =====================
     public function scopeStokMenipis($query)
     {
     return $query->where('stok', '<', 5);

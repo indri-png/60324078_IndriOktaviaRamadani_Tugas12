@@ -1,98 +1,116 @@
-# Tugas Pertemuan 10 - Pemrograman Web 2
+# Tugas Pertemuan 11 - Pemrograman Web 2
 
 Nama : Indri Oktavia Ramadani
 NIM : 60324078
 Matkul : Pemweb II (B)
 
 ## Deskripsi
-Project ini merupakan aplikasi Perpustakaan berbasis Laravel yang digunakan untuk implementasi: 
-- Migration & Seeder (normalisasi database kategori)
-- Accessor & Scope pada Model Buku dan Anggota
-- Testing Eloquent ORM menggunakan route
+
+Project ini merupakan pengembangan aplikasi Perpustakaan berbasis Laravel yang digunakan untuk implementasi:
+
+* Dashboard Perpustakaan
+* Blade Component Reusable
+* Search & Filter Buku Advanced
+
+---
+
+## Tugas 1
+
+### Membuat Halaman Dashboard
+
+Dashboard digunakan untuk menampilkan ringkasan informasi perpustakaan.
+
+Fitur Dashboard:
+
+* Total Buku
+* Buku Tersedia
+* Buku Habis
+* Total Anggota
+* Anggota Aktif
+* Anggota Nonaktif
+* 5 Buku Terbaru
+* 5 Anggota Terbaru
+* Quick Links Menu
 
 
-### Tugas 1
-Membuat tabel kategori untuk normalisasi data buku agar tidak disimpan langsung di tabel buku.
-Struktur Tabel kategori
-- id (bigint, primary key, auto increment)
-- nama_kategori (string 50, unique, not null)
-- deskripsi (text, nullable)
-- icon (string 50, nullable)
-- warna (string 20, nullable)
-- created_at
-- updated_at
+### Screenshot Tugas 1
 
-Command yang digunakan
-php artisan make:migration create_kategori_table
-php artisan make:model Kategori
-php artisan make:seeder KategoriSeeder
-php artisan migrate
-php artisan db:seed
+![Dashboard](screenshots/dashboard.png)
 
-Data Seeder Kategori
-- Programming (code-slash, primary)
-- Database (database, success)
-- Web Design (palette, info)
-- Networking (wifi, warning)
-- Data Science (graph-up, danger)
+---
 
-Screenshot Tugas 1
-![tugas 1](screenshots/kategori.png)
+## Tugas 2
 
-![tugas 1](screenshots/buku.png)
+### Blade Component Buku Card
 
-![tugas 1](screenshots/anggota.png)
+Membuat Blade Component reusable untuk menampilkan informasi buku.
 
-### Tugas 2
-Mengimplementasikan Accessor dan Scope pada Model Buku dan Anggota menggunakan Eloquent Laravel.
-MODEL BUKU
-Accessor
-1. Status Stok Badge
-Menampilkan badge berdasarkan stok:
-- 0 → Habis (danger)
-- 1–5 → Menipis (warning)
-- 6–15 → Sedang (info)
-- 15 → Aman (success)
+Generate Component:
 
-2. Tahun Label
-- ≥ 2024 → Buku Baru
-- < 2024 → Buku Lama
+```bash
+php artisan make:component BukuCard
+```
 
+Component Properties:
 
-Scope
-1. stokMenipis()
-- Filter buku dengan stok < 5
-2. hargaRange($min, $max)
-- Filter buku berdasarkan rentang harga
-3. terbaru()
-- Filter buku dengan tahun_terbit ≥ 2024
+* $buku
+* $showActions (default: true)
 
-MODEL ANGGOTA
-Accessor
-1. Status Badge
-- Aktif → badge success
-- Nonaktif → badge secondary
-2. Kategori Usia
-- < 20 → Remaja
-- 20–50 → Dewasa
-- 50 → Senior
+Informasi yang Ditampilkan:
 
-Scope
-1. jenisKelamin($jk)
-- Filter berdasarkan jenis kelamin
-2. terdaftarBulanIni()
-- Filter anggota yang terdaftar bulan ini
+* Icon Buku
+* Judul Buku
+* Pengarang
+* Harga
+* Stok
+* Badge Kategori
+* Status Ketersediaan
 
-Screenshot Tugas 2
-![tugas 1](screenshots/test-accessor-scope.png)
+Action Button:
 
+* Detail
+* Edit
 
-TESTING ROUTE
-Route Testing yang dibuat:
-- /buku → list buku
-- /buku/{id} → detail buku
-- /anggota → list anggota
-- /anggota/{id} → detail anggota
-- /test-query → testing scope Eloquent
-- /test-accessor-scope → testing accessor & scope
+### Screenshot Tugas 2
 
+![Buku Card](screenshots/buku-card.png)
+
+---
+
+## Tugas 3
+
+### Search & Filter Buku Advanced
+
+Menambahkan fitur pencarian dan filter data buku.
+
+Fitur Search:
+
+* Cari berdasarkan Judul
+* Cari berdasarkan Pengarang
+* Cari berdasarkan Penerbit
+
+Fitur Filter:
+
+* Kategori
+* Tahun Terbit
+* Status Ketersediaan
+
+### Pengujian
+
+Pengujian yang dilakukan:
+
+* Search berdasarkan judul buku
+* Filter kategori
+* Filter tahun terbit
+* Filter status tersedia
+* Kombinasi search dan filter
+
+### Screenshot Tugas 3
+
+![Search Buku](screenshots/search-buku.png)
+
+---
+
+## Kesimpulan
+
+Pada pertemuan ini berhasil dibuat dashboard perpustakaan, Blade Component reusable untuk card buku, serta fitur pencarian dan filter buku yang memudahkan pengguna dalam mencari data buku berdasarkan berbagai kriteria.
