@@ -1,4 +1,4 @@
-# Tugas Pertemuan 11 - Pemrograman Web 2
+# Tugas Pertemuan 12 - Pemrograman Web 2
 
 Nama : Indri Oktavia Ramadani
 NIM : 60324078
@@ -8,109 +8,100 @@ Matkul : Pemweb II (B)
 
 Project ini merupakan pengembangan aplikasi Perpustakaan berbasis Laravel yang digunakan untuk implementasi:
 
-* Dashboard Perpustakaan
-* Blade Component Reusable
-* Search & Filter Buku Advanced
+* Validation Rules Advanced
+* Bulk Delete Buku
+* Export Data Buku ke CSV
 
 ---
 
 ## Tugas 1
 
-### Membuat Halaman Dashboard
+### Validation Rules Advanced
 
-Dashboard digunakan untuk menampilkan ringkasan informasi perpustakaan.
+Menambahkan validasi lanjutan pada form buku.
 
-Fitur Dashboard:
+Fitur Validation:
 
-* Total Buku
-* Buku Tersedia
-* Buku Habis
-* Total Anggota
-* Anggota Aktif
-* Anggota Nonaktif
-* 5 Buku Terbaru
-* 5 Anggota Terbaru
-* Quick Links Menu
+* Custom Validation Rule Kode Buku
+* Format kode buku: BK-XXX-000
+* Validasi data menggunakan Rule Laravel
+* Error Message Bahasa Indonesia
 
+Contoh Format:
+
+* BK-PROG-001
+* BK-DB-002
 
 ### Screenshot Tugas 1
 
-![Dashboard](screenshots/dashboard.png)
+![Validation](screenshots/validation.png)
 
 ---
 
 ## Tugas 2
 
-### Blade Component Buku Card
+### Bulk Delete Buku
 
-Membuat Blade Component reusable untuk menampilkan informasi buku.
+Menambahkan fitur hapus banyak data buku sekaligus.
 
-Generate Component:
+Fitur:
 
-```bash
-php artisan make:component BukuCard
-```
-
-Component Properties:
-
-* $buku
-* $showActions (default: true)
-
-Informasi yang Ditampilkan:
-
-* Icon Buku
-* Judul Buku
-* Pengarang
-* Harga
-* Stok
-* Badge Kategori
-* Status Ketersediaan
-
-Action Button:
-
-* Detail
-* Edit
-
-### Screenshot Tugas 2
-
-![Buku Card](screenshots/buku-card.png)
-
----
-
-## Tugas 3
-
-### Search & Filter Buku Advanced
-
-Menambahkan fitur pencarian dan filter data buku.
-
-Fitur Search:
-
-* Cari berdasarkan Judul
-* Cari berdasarkan Pengarang
-* Cari berdasarkan Penerbit
-
-Fitur Filter:
-
-* Kategori
-* Tahun Terbit
-* Status Ketersediaan
+* Checkbox pada setiap buku
+* Checkbox Pilih Semua
+* Hapus banyak data sekaligus
+* Notifikasi berhasil menghapus data
 
 ### Pengujian
 
 Pengujian yang dilakukan:
 
-* Search berdasarkan judul buku
-* Filter kategori
-* Filter tahun terbit
-* Filter status tersedia
-* Kombinasi search dan filter
+* Memilih satu buku
+* Memilih beberapa buku
+* Menggunakan tombol Pilih Semua
+* Menghapus data terpilih
+
+---
+
+## Tugas 3
+
+### Export Buku ke CSV
+
+Menambahkan fitur export data buku ke file CSV.
+
+Fitur Export:
+
+* Export seluruh data buku
+* Format file CSV
+* Nama file otomatis berdasarkan tanggal dan waktu
+* Data dapat dibuka menggunakan Microsoft Excel
+
+Kolom Export:
+
+* Kode Buku
+* Judul
+* Kategori
+* Pengarang
+* Penerbit
+* Tahun Terbit
+* ISBN
+* Harga
+* Stok
+
+### Pengujian
+
+Pengujian yang dilakukan:
+
+* Klik tombol Export CSV
+* File berhasil terunduh
+* Data sesuai dengan database
+* File dapat dibuka di Excel
 
 ### Screenshot Tugas 3
 
-![Search Buku](screenshots/search-buku.png)
+![Export CSV](screenshots/export-csv.png)
 
 ---
 
 ## Kesimpulan
 
-Pada pertemuan ini berhasil dibuat dashboard perpustakaan, Blade Component reusable untuk card buku, serta fitur pencarian dan filter buku yang memudahkan pengguna dalam mencari data buku berdasarkan berbagai kriteria.
+Pada pertemuan ini berhasil diimplementasikan validasi lanjutan menggunakan Custom Validation Rule, fitur Bulk Delete untuk menghapus banyak data buku sekaligus, serta fitur Export CSV untuk mengunduh data buku dari sistem perpustakaan.

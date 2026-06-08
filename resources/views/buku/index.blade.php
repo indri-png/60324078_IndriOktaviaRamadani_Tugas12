@@ -3,11 +3,11 @@
 @section('title', 'Daftar Buku')
  
 @section('content')
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h1>
-        <i class="bi bi-book"></i>
-        Daftar Buku
-    </h1>
+<div>
+    <a href="{{ route('buku.export') }}" class="btn btn-success">
+        <i class="bi bi-download"></i> Export CSV
+    </a>
+
     <a href="{{ route('buku.create') }}" class="btn btn-primary">
         <i class="bi bi-plus-circle"></i> Tambah Buku
     </a>
@@ -145,6 +145,25 @@
 </div>
  
 {{-- Daftar Buku --}}
+<form action="{{ route('buku.bulk-delete') }}" method="POST">
+    @csrf
+
+    <div class="form-check mb-3">
+        <input class="form-check-input"
+               type="checkbox"
+               id="select-all">
+
+        <label class="form-check-label" for="select-all">
+            Pilih Semua Buku
+        </label>
+    </div>
+
+    <div class="mb-3">
+        <button type="submit" class="btn btn-danger">
+            <i class="bi bi-trash"></i>
+            Hapus Terpilih
+        </button>
+    </div>
 @forelse ($bukus as $buku)
 
     <x-buku-card :buku="$buku" />
@@ -158,7 +177,6 @@
             dengan kategori <strong>{{ $kategori }}</strong>
         @endisset
     </div>
-
 @endforelse
  
 @if ($bukus->count() > 0)
@@ -171,4 +189,14 @@
         </p>
     </div>
 @endif
+</form>
+@push('scripts')
+<script>
+document.getElementById('select-all').addEventListener('change', function() {
+    document.querySelectorAll('input[name="buku_ids[]"]').forEach(cb => {
+        cb.checked = this.checked;
+    });
+});
+</script>
+@endpush
 @endsection
